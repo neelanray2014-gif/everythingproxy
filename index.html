@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <title>Dinky</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="top-bar">
+    <div class="brand">dinky<span>.</span></div>
+
+    <button id="continueButton" class="continue-button" type="button">
+      Continue / Restore
+    </button>
+  </header>
+
+  <main>
+    <section class="home-section" id="homeSection">
+      <div class="welcome">
+        <div class="welcome-icon">✦</div>
+        <h1>Welcome to Dinky</h1>
+        <p>Choose a shortcut below to get started</p>
+      </div>
+
+      <div class="shortcuts-section">
+        <div class="quick-links">
+
+          <button class="quick-link" type="button"
+            data-url="https://browse.therealsnubby.com/">
+            <span class="shortcut-icon">B</span>
+            <span class="shortcut-name">Browse</span>
+            <span class="shortcut-description">Explore the web</span>
+          </button>
+
+          <button class="quick-link" type="button"
+            data-url="https://rookclass.s3.amazonaws.com/index.svg">
+            <span class="shortcut-icon">R</span>
+            <span class="shortcut-name">Rook</span>
+            <span class="shortcut-description">Open Rook</span>
+          </button>
+
+          <button class="quick-link" type="button"
+            data-url="https://wdyok.sbs/">
+            <span class="shortcut-icon">R</span>
+            <span class="shortcut-name">Rosin</span>
+            <span class="shortcut-description">Open Rosin</span>
+          </button>
+
+          <button class="quick-link" type="button"
+            data-url="https://scholarpathmath.store/">
+            <span class="shortcut-icon">C</span>
+            <span class="shortcut-name">Cherri</span>
+            <span class="shortcut-description">Open Cherri</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Browser panel arrow. It only appears after a shortcut is selected. -->
+    <div class="browser-toggle-row" id="browserToggleRow" hidden>
+      <button
+        id="browserToggleButton"
+        class="browser-toggle-button"
+        type="button"
+        aria-label="Hide browser"
+        aria-expanded="true">
+        <span id="browserArrow">⌄</span>
+      </button>
+    </div>
+
+    <!-- Browser panel -->
+    <section class="browser-panel" id="browserPanel" aria-hidden="true">
+
+      <div class="browser-toolbar">
+
+        <div class="navigation-buttons">
+          <button id="backButton" class="tool-button" type="button"
+            aria-label="Go back" title="Back">←</button>
+
+          <button id="forwardButton" class="tool-button" type="button"
+            aria-label="Go forward" title="Forward">→</button>
+
+          <button id="refreshButton" class="tool-button" type="button"
+            aria-label="Refresh" title="Refresh">↻</button>
+
+          <button id="homeResetButton" class="tool-button" type="button"
+            aria-label="Home" title="Home">⌂</button>
+        </div>
+
+        <form id="addressForm" class="address-form">
+          <input
+            id="addressInput"
+            type="text"
+            placeholder="Enter a website address..."
+            autocomplete="off"
+            spellcheck="false">
+          <button class="go-button" type="submit">Go</button>
+        </form>
+
+        <div class="extra-buttons">
+          <button id="openExternalButton" class="tool-button extra-button"
+            type="button">Open Tab</button>
+
+          <button id="fullscreenButton" class="tool-button extra-button"
+            type="button">⛶ Fullscreen</button>
+        </div>
+
+      </div>
+
+      <div class="viewer-status">
+        <span class="status-dot"></span>
+        <span id="viewerStatus">Ready</span>
+      </div>
+
+      <div id="viewerContainer" class="viewer-container">
+
+        <div id="viewerPlaceholder" class="viewer-placeholder">
+          <div class="placeholder-icon">✦</div>
+          <h2>Welcome to Dinky</h2>
+          <p>Choose a shortcut or enter a website to get started.</p>
+        </div>
+
+        <iframe
+          id="websiteFrame"
+          title="Dinky Browser"
+          src="about:blank"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
